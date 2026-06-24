@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-coral: #d16d67;
+  --color-ink: #283154;
+  --color-effervescent: #e3e2de;
+  --color-taupe: #a7a59b;
+  --color-charcoal: #36373c;
+  --color-sage: #6b8986;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-effervescent);
+  color: var(--color-charcoal);
+  font-family: var(--font-inter), Helvetica, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Respect reduced-motion preference: collapse all reveal animations
+   to instant opacity, no transforms. Components using Framer Motion
+   read this via the useReducedMotion hook; this covers any CSS-only
+   transitions as a backstop. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background-color: var(--color-coral);
+  color: var(--color-effervescent);
+}
